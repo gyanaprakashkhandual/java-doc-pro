@@ -1,9 +1,9 @@
 {
   "name": "javadoc-pro",
   "displayName": "JavaDoc Pro",
-  "description": "Advanced JavaDoc generation, validation, and maintenance for Spring Boot, Maven and plain Java projects \u2014 with AI-assisted writing, coverage metrics, lint rules and architecture-aware comments.",
-  "version": "1.0.0",
-  "publisher": "javadoc-pro",
+  "description": "Advanced JavaDoc generation, validation, and maintenance for Spring Boot, Maven and plain Java projects — with AI-assisted writing, coverage metrics, lint rules and architecture-aware comments.",
+  "version": "1.0.1",
+  "publisher": "gyanaprakashkhandual",
   "license": "MIT",
   "icon": "resources/icons/extension-icon.png",
   "engines": {
@@ -762,5 +762,18 @@
     "java-ast": "^0.4.0",
     "ignore": "^5.3.0",
     "minimatch": "^9.0.3"
-  }
+  },
+  "directories": {
+    "test": "test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gyanaprakashkhandual/java-doc-pro.git"
+  },
+  "author": "",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/gyanaprakashkhandual/java-doc-pro/issues"
+  },
+  "homepage": "https://github.com/gyanaprakashkhandual/java-doc-pro#readme"
 }
