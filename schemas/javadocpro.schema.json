@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "JavaDoc Pro Project Configuration",
+  "description": "Optional project-level configuration for JavaDoc Pro, committed to source control so a team shares the same generation, validation, and Spring-awareness settings regardless of individual VS Code settings.json overrides. Every key here mirrors a javadocPro.* setting; this file takes precedence over user/workspace settings when present.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "author": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "description": "Fixed author name to use in @author tags, overriding git config detection." },
+        "useGitConfig": { "type": "boolean", "default": true, "description": "Resolve @author from `git config user.name` when `name` is not set." }
+      }
+    },
+    "tags": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "includeAuthor": { "type": "boolean", "default": true },
+        "includeSince": { "type": "boolean", "default": true },
+        "includeVersion": { "type": "boolean", "default": false }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "wrapLength": { "type": "integer", "minimum": 40, "maximum": 200, "default": 100 },
+        "alignTags": { "type": "boolean", "default": true },
+        "useMarkdownStyleLists": { "type": "boolean", "default": false },
+        "blankLineBeforeTags": { "type": "boolean", "default": true }
+      }
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "type": "string", "enum": ["template", "heuristic", "ai", "hybrid"], "default": "hybrid" },
+        "overwriteExisting": { "type": "boolean", "default": false },
+        "skipGettersSetters": { "type": "boolean", "default": false },
+        "documentPrivateMembers": { "type": "boolean", "default": false },
+        "documentOverrides": { "type": "boolean", "default": false },
+        "onSave": { "type": "string", "enum": ["off", "newMembersOnly", "fillMissing", "fillAndUpdate"], "default": "off" }
+      }
+    },
+    "spring": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enableAnnotationAwareness": { "type": "boolean", "default": true },
+        "documentHttpStatusCodes": { "type": "boolean", "default": true },
+        "generateApiNoteTags": { "type": "boolean", "default": true },
+        "linkOpenApiAnnotations": { "type": "boolean", "default": true }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enableOnType": { "type": "boolean", "default": true },
+        "debounceMs": { "type": "integer", "minimum": 100, "maximum": 5000, "default": 600 },
+        "minimumCoverageThreshold": { "type": "number", "minimum": 0, "maximum": 100, "default": 80 },
+        "publicApiOnly": { "type": "boolean", "default": false },
+        "rules": {
+          "type": "object",
+          "description": "Per-rule severity overrides. Keys are rule IDs (e.g. missing-class-doc); values are error | warning | info | hint | off.",
+          "additionalProperties": {
+            "type": "string",
+            "enum": ["error", "warning", "info", "hint", "off"]
+          }
+        }
+      }
+    },
+    "ai": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "provider": { "type": "string", "enum": ["none", "anthropic", "openai", "azureOpenAI", "custom"], "default": "none" },
+        "model": { "type": "string", "default": "claude-sonnet-4-6" },
+        "customEndpoint": { "type": "string", "default": "" },
+        "temperature": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.2 },
+        "maxContextLines": { "type": "integer", "minimum": 50, "maximum": 2000, "default": 400 },
+        "cacheResponses": { "type": "boolean", "default": true },
+        "requireReviewBeforeInsert": { "type": "boolean", "default": true }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "showStatusBarCoverage": { "type": "boolean", "default": true },
+        "showInlayHints": { "type": "boolean", "default": true },
+        "decorateOutdated": { "type": "boolean", "default": true },
+        "gutterIcons": { "type": "boolean", "default": true }
+      }
+    },
+    "maven": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "javadocPluginGoal": { "type": "string", "default": "javadoc:javadoc" },
+        "failOnWarning": { "type": "boolean", "default": false }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "confluenceSpaceKey": { "type": "string", "default": "" }
+      }
+    },
+    "advanced": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "respectEditorconfig": { "type": "boolean", "default": true },
+        "customTags": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["tag", "appliesTo", "template"],
+            "properties": {
+              "tag": { "type": "string", "description": "Custom JavaDoc tag name, without the leading @." },
+              "appliesTo": { "type": "string", "enum": ["class", "method", "field", "all"] },
+              "template": { "type": "string", "description": "Template text for the tag's default content." }
+            }
+          }
+        },
+        "excludeGlobs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": ["**/target/**", "**/build/**", "**/generated/**"]
+        }
+      }
+    }
+  }
+}

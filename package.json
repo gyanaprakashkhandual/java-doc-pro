@@ -1,0 +1,766 @@
+{
+  "name": "javadoc-pro",
+  "displayName": "JavaDoc Pro",
+  "description": "Advanced JavaDoc generation, validation, and maintenance for Spring Boot, Maven and plain Java projects \u2014 with AI-assisted writing, coverage metrics, lint rules and architecture-aware comments.",
+  "version": "1.0.0",
+  "publisher": "javadoc-pro",
+  "license": "MIT",
+  "icon": "resources/icons/extension-icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "java",
+    "javadoc",
+    "spring boot",
+    "maven",
+    "documentation",
+    "comments",
+    "lint"
+  ],
+  "activationEvents": [
+    "onLanguage:java",
+    "workspaceContains:pom.xml",
+    "workspaceContains:build.gradle",
+    "workspaceContains:build.gradle.kts"
+  ],
+  "main": "./dist/extension/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "java",
+        "extensions": [
+          ".java"
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "javadocPro.generateForFile",
+        "title": "JavaDoc Pro: Generate JavaDoc for Current File",
+        "icon": "$(book)"
+      },
+      {
+        "command": "javadocPro.generateForWorkspace",
+        "title": "JavaDoc Pro: Generate JavaDoc for Entire Workspace",
+        "icon": "$(library)"
+      },
+      {
+        "command": "javadocPro.generateForSelection",
+        "title": "JavaDoc Pro: Generate JavaDoc for Selection",
+        "icon": "$(book)"
+      },
+      {
+        "command": "javadocPro.generateForMember",
+        "title": "JavaDoc Pro: Generate JavaDoc for This Member",
+        "icon": "$(symbol-method)"
+      },
+      {
+        "command": "javadocPro.updateOutdated",
+        "title": "JavaDoc Pro: Update Outdated JavaDoc in File",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "javadocPro.updateWorkspaceOutdated",
+        "title": "JavaDoc Pro: Update Outdated JavaDoc in Workspace",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "javadocPro.validateFile",
+        "title": "JavaDoc Pro: Validate JavaDoc in Current File",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "javadocPro.validateWorkspace",
+        "title": "JavaDoc Pro: Validate JavaDoc Across Workspace",
+        "icon": "$(checklist)"
+      },
+      {
+        "command": "javadocPro.showCoverageReport",
+        "title": "JavaDoc Pro: Show Coverage Report",
+        "icon": "$(graph)"
+      },
+      {
+        "command": "javadocPro.exportCoverageReport",
+        "title": "JavaDoc Pro: Export Coverage Report (HTML/JSON/CSV)",
+        "icon": "$(export)"
+      },
+      {
+        "command": "javadocPro.openSettingsPanel",
+        "title": "JavaDoc Pro: Open Settings Panel",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "javadocPro.refreshTreeView",
+        "title": "JavaDoc Pro: Refresh Coverage Tree",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "javadocPro.fixLintIssue",
+        "title": "JavaDoc Pro: Fix This Issue",
+        "icon": "$(wrench)"
+      },
+      {
+        "command": "javadocPro.fixAllLintIssuesInFile",
+        "title": "JavaDoc Pro: Fix All Issues in File",
+        "icon": "$(tools)"
+      },
+      {
+        "command": "javadocPro.insertSpringControllerDoc",
+        "title": "JavaDoc Pro: Insert Spring REST Endpoint Documentation",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "javadocPro.insertSpringServiceDoc",
+        "title": "JavaDoc Pro: Insert Spring Service Layer Documentation",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "javadocPro.insertSpringRepositoryDoc",
+        "title": "JavaDoc Pro: Insert Spring Repository Documentation",
+        "icon": "$(database)"
+      },
+      {
+        "command": "javadocPro.insertSpringEntityDoc",
+        "title": "JavaDoc Pro: Insert JPA Entity Documentation",
+        "icon": "$(symbol-class)"
+      },
+      {
+        "command": "javadocPro.insertSpringConfigDoc",
+        "title": "JavaDoc Pro: Insert Spring Configuration Documentation",
+        "icon": "$(settings)"
+      },
+      {
+        "command": "javadocPro.generatePackageInfo",
+        "title": "JavaDoc Pro: Generate package-info.java",
+        "icon": "$(folder-library)"
+      },
+      {
+        "command": "javadocPro.generateModuleInfo",
+        "title": "JavaDoc Pro: Document module-info.java",
+        "icon": "$(package)"
+      },
+      {
+        "command": "javadocPro.generateChangelogFromDiff",
+        "title": "JavaDoc Pro: Generate @since/@deprecated Tags from Git Diff",
+        "icon": "$(git-commit)"
+      },
+      {
+        "command": "javadocPro.generateMavenSite",
+        "title": "JavaDoc Pro: Generate Maven Javadoc Site (mvn javadoc:javadoc)",
+        "icon": "$(globe)"
+      },
+      {
+        "command": "javadocPro.detectBrokenLinks",
+        "title": "JavaDoc Pro: Detect Broken @link / @see References",
+        "icon": "$(link)"
+      },
+      {
+        "command": "javadocPro.generateUmlFromJavadoc",
+        "title": "JavaDoc Pro: Preview Class Relationship Diagram",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "javadocPro.openLivePreview",
+        "title": "JavaDoc Pro: Open Rendered JavaDoc Preview",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "javadocPro.exportConfluence",
+        "title": "JavaDoc Pro: Export Documentation to Confluence-Compatible Markup",
+        "icon": "$(export)"
+      },
+      {
+        "command": "javadocPro.runQualityGate",
+        "title": "JavaDoc Pro: Run CI Quality Gate Check",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "javadocPro.toggleInlayHints",
+        "title": "JavaDoc Pro: Toggle Coverage Inlay Hints",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "javadocPro.acceptAiSuggestion",
+        "title": "JavaDoc Pro: Accept AI Suggestion",
+        "icon": "$(check)"
+      },
+      {
+        "command": "javadocPro.rejectAiSuggestion",
+        "title": "JavaDoc Pro: Reject AI Suggestion",
+        "icon": "$(close)"
+      },
+      {
+        "command": "javadocPro.openWalkthrough",
+        "title": "JavaDoc Pro: Open Getting Started Walkthrough",
+        "icon": "$(rocket)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "javadocPro.generateForFile",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.generateForSelection",
+          "when": "resourceLangId == java && editorHasSelection"
+        },
+        {
+          "command": "javadocPro.updateOutdated",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.validateFile",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.generatePackageInfo",
+          "when": "explorerResourceIsFolder"
+        }
+      ],
+      "editor/context": [
+        {
+          "submenu": "javadocPro.editorContextSubmenu",
+          "group": "1_modification@10",
+          "when": "resourceLangId == java"
+        }
+      ],
+      "javadocPro.editorContextSubmenu": [
+        {
+          "command": "javadocPro.generateForMember",
+          "group": "1_generate@1",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.generateForSelection",
+          "group": "1_generate@2",
+          "when": "resourceLangId == java && editorHasSelection"
+        },
+        {
+          "command": "javadocPro.generateForFile",
+          "group": "1_generate@3",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.updateOutdated",
+          "group": "2_maintain@1",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.fixAllLintIssuesInFile",
+          "group": "2_maintain@2",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.validateFile",
+          "group": "3_validate@1",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.openLivePreview",
+          "group": "3_validate@2",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.insertSpringControllerDoc",
+          "group": "4_spring@1",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.insertSpringServiceDoc",
+          "group": "4_spring@2",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.insertSpringRepositoryDoc",
+          "group": "4_spring@3",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.insertSpringEntityDoc",
+          "group": "4_spring@4",
+          "when": "resourceLangId == java"
+        },
+        {
+          "command": "javadocPro.insertSpringConfigDoc",
+          "group": "4_spring@5",
+          "when": "resourceLangId == java"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "javadocPro.generateForWorkspace",
+          "group": "javadocPro@1",
+          "when": "explorerResourceIsFolder"
+        },
+        {
+          "command": "javadocPro.generatePackageInfo",
+          "group": "javadocPro@2",
+          "when": "explorerResourceIsFolder"
+        },
+        {
+          "command": "javadocPro.generateForFile",
+          "group": "javadocPro@3",
+          "when": "resourceLangId == java"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "javadocPro.refreshTreeView",
+          "when": "view == javadocPro.coverageView",
+          "group": "navigation@1"
+        },
+        {
+          "command": "javadocPro.showCoverageReport",
+          "when": "view == javadocPro.coverageView",
+          "group": "navigation@2"
+        },
+        {
+          "command": "javadocPro.exportCoverageReport",
+          "when": "view == javadocPro.coverageView",
+          "group": "navigation@3"
+        },
+        {
+          "command": "javadocPro.openSettingsPanel",
+          "when": "view == javadocPro.coverageView",
+          "group": "navigation@4"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "javadocPro.generateChangelogFromDiff",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "javadocPro.fixLintIssueFromTree",
+          "when": "view == javadocPro.lintView && viewItem == javadocPro.lintIssueFixable",
+          "group": "inline"
+        }
+      ]
+    },
+    "submenus": [
+      {
+        "id": "javadocPro.editorContextSubmenu",
+        "label": "JavaDoc Pro"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "javadocPro",
+          "title": "JavaDoc Pro",
+          "icon": "resources/icons/activity-bar.svg"
+        }
+      ]
+    },
+    "views": {
+      "javadocPro": [
+        {
+          "id": "javadocPro.coverageView",
+          "name": "Coverage Explorer",
+          "icon": "resources/icons/activity-bar.svg",
+          "contextualTitle": "JavaDoc Coverage"
+        },
+        {
+          "id": "javadocPro.lintView",
+          "name": "Lint Diagnostics",
+          "icon": "resources/icons/activity-bar.svg"
+        },
+        {
+          "id": "javadocPro.todoView",
+          "name": "Missing Documentation",
+          "icon": "resources/icons/activity-bar.svg"
+        },
+        {
+          "id": "javadocPro.springView",
+          "name": "Spring Boot Components",
+          "icon": "resources/icons/activity-bar.svg"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "javadocPro.coverageView",
+        "contents": "No Java project detected yet.\nOpen a folder containing a pom.xml, build.gradle, or .java files to begin.\n[Generate JavaDoc for Workspace](command:javadocPro.generateForWorkspace)\n[Open Walkthrough](command:javadocPro.openWalkthrough)"
+      }
+    ],
+    "configuration": {
+      "title": "JavaDoc Pro",
+      "properties": {
+        "javadocPro.author.name": {
+          "type": "string",
+          "default": "",
+          "description": "Default author name inserted into @author tags. Leave empty to read from git config user.name."
+        },
+        "javadocPro.author.useGitConfig": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-detect author name/email from local git config when generating @author tags."
+        },
+        "javadocPro.tags.includeAuthor": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include @author tag in generated class-level JavaDoc."
+        },
+        "javadocPro.tags.includeSince": {
+          "type": "boolean",
+          "default": true,
+          "description": "Include @since tag using the current project version (read from pom.xml)."
+        },
+        "javadocPro.tags.includeVersion": {
+          "type": "boolean",
+          "default": false,
+          "description": "Include @version tag in class-level JavaDoc."
+        },
+        "javadocPro.style.wrapLength": {
+          "type": "number",
+          "default": 100,
+          "minimum": 40,
+          "maximum": 200,
+          "description": "Maximum line length before JavaDoc description text wraps."
+        },
+        "javadocPro.style.alignTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Vertically align @param/@return/@throws tag descriptions in columns."
+        },
+        "javadocPro.style.useMarkdownStyleLists": {
+          "type": "boolean",
+          "default": false,
+          "description": "Render generated lists using HTML <ul>/<li> (JavaDoc standard) vs plain dashes."
+        },
+        "javadocPro.style.blankLineBeforeTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Insert a blank JavaDoc line between the description and the @tag block."
+        },
+        "javadocPro.generation.mode": {
+          "type": "string",
+          "enum": [
+            "template",
+            "heuristic",
+            "ai",
+            "hybrid"
+          ],
+          "enumDescriptions": [
+            "Fast placeholder templates only (no inference).",
+            "Infer descriptions from identifier names, types, Spring annotations and code structure.",
+            "Use a configured AI/LLM endpoint to write natural-language descriptions.",
+            "Use heuristics first, then enhance with AI when available; falls back to heuristic offline."
+          ],
+          "default": "hybrid",
+          "description": "Strategy used to write the prose content of generated JavaDoc."
+        },
+        "javadocPro.generation.overwriteExisting": {
+          "type": "boolean",
+          "default": false,
+          "description": "Allow generation commands to overwrite existing, non-empty JavaDoc comments."
+        },
+        "javadocPro.generation.skipGettersSetters": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip generating JavaDoc for trivial getter/setter methods (still flagged in coverage as 'trivial')."
+        },
+        "javadocPro.generation.documentPrivateMembers": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also generate JavaDoc for private fields and methods (off by default, matching javadoc tool defaults)."
+        },
+        "javadocPro.generation.documentOverrides": {
+          "type": "boolean",
+          "default": false,
+          "description": "Generate JavaDoc on @Override methods instead of relying on {@inheritDoc}."
+        },
+        "javadocPro.generation.onSave": {
+          "type": "string",
+          "enum": [
+            "off",
+            "newMembersOnly",
+            "fillMissing",
+            "fillAndUpdate"
+          ],
+          "default": "off",
+          "description": "Automatic action to take on file save."
+        },
+        "javadocPro.spring.enableAnnotationAwareness": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect Spring annotations (@RestController, @Service, @Repository, @Entity, @Configuration, etc.) and tailor generated JavaDoc content and tags accordingly."
+        },
+        "javadocPro.spring.documentHttpStatusCodes": {
+          "type": "boolean",
+          "default": true,
+          "description": "Infer and document possible HTTP response codes for REST controller methods based on thrown exceptions and ResponseEntity usage."
+        },
+        "javadocPro.spring.generateApiNoteTags": {
+          "type": "boolean",
+          "default": true,
+          "description": "Add custom @apiNote / @implNote-style tags describing REST path, HTTP method and produced/consumed media types."
+        },
+        "javadocPro.spring.linkOpenApiAnnotations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cross-reference and reuse text already present in @Operation/@ApiResponse (springdoc-openapi / Swagger) annotations instead of duplicating it."
+        },
+        "javadocPro.validation.enableOnType": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run lightweight JavaDoc validation as you type (debounced) and show inline diagnostics."
+        },
+        "javadocPro.validation.debounceMs": {
+          "type": "number",
+          "default": 600,
+          "description": "Debounce delay in milliseconds for on-type validation."
+        },
+        "javadocPro.validation.rules": {
+          "type": "object",
+          "default": {
+            "missing-class-doc": "warning",
+            "missing-method-doc": "warning",
+            "missing-param-tag": "error",
+            "missing-return-tag": "error",
+            "missing-throws-tag": "warning",
+            "param-name-mismatch": "error",
+            "param-order-mismatch": "warning",
+            "empty-description": "warning",
+            "outdated-signature": "error",
+            "broken-link-reference": "error",
+            "duplicate-tag": "warning",
+            "first-sentence-too-long": "info",
+            "html-not-escaped": "warning",
+            "deprecated-without-reason": "warning",
+            "since-tag-missing-on-public-api": "info",
+            "inheritdoc-misuse": "warning"
+          },
+          "description": "Severity override map for individual lint rules. Set a rule to 'off' to disable it."
+        },
+        "javadocPro.validation.minimumCoverageThreshold": {
+          "type": "number",
+          "default": 80,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Minimum acceptable JavaDoc coverage percentage used by the Quality Gate command and status bar coloring."
+        },
+        "javadocPro.validation.publicApiOnly": {
+          "type": "boolean",
+          "default": false,
+          "description": "Restrict coverage calculations and quality gate to public/protected members only (matches `javadoc` tool's default visibility)."
+        },
+        "javadocPro.ai.provider": {
+          "type": "string",
+          "enum": [
+            "none",
+            "anthropic",
+            "openai",
+            "azureOpenAI",
+            "custom"
+          ],
+          "default": "none",
+          "description": "AI provider used when generation.mode is 'ai' or 'hybrid'. Requires an API key to be set via the 'JavaDoc Pro: Open Settings Panel' command (stored in VS Code SecretStorage, never in settings.json)."
+        },
+        "javadocPro.ai.model": {
+          "type": "string",
+          "default": "claude-sonnet-4-6",
+          "description": "Model identifier sent to the configured AI provider."
+        },
+        "javadocPro.ai.customEndpoint": {
+          "type": "string",
+          "default": "",
+          "description": "Base URL for a custom OpenAI-compatible endpoint (only used when ai.provider is 'custom')."
+        },
+        "javadocPro.ai.temperature": {
+          "type": "number",
+          "default": 0.2,
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Sampling temperature for AI-generated documentation text. Lower is more deterministic."
+        },
+        "javadocPro.ai.maxContextLines": {
+          "type": "number",
+          "default": 400,
+          "description": "Maximum number of surrounding source lines sent as context per AI request."
+        },
+        "javadocPro.ai.cacheResponses": {
+          "type": "boolean",
+          "default": true,
+          "description": "Cache AI responses per method signature hash to avoid redundant calls and reduce cost."
+        },
+        "javadocPro.ai.requireReviewBeforeInsert": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show AI-generated JavaDoc as an inline suggestion (CodeLens accept/reject) instead of inserting it directly."
+        },
+        "javadocPro.ui.showStatusBarCoverage": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a live JavaDoc coverage percentage for the active file in the status bar."
+        },
+        "javadocPro.ui.showInlayHints": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline coverage/staleness hints next to class and member declarations."
+        },
+        "javadocPro.ui.decorateOutdated": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight JavaDoc comments that are stale relative to the current method signature."
+        },
+        "javadocPro.ui.gutterIcons": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show gutter icons indicating documented / undocumented / outdated members."
+        },
+        "javadocPro.maven.javadocPluginGoal": {
+          "type": "string",
+          "default": "javadoc:javadoc",
+          "description": "Maven goal executed by the 'Generate Maven Javadoc Site' command."
+        },
+        "javadocPro.maven.failOnWarning": {
+          "type": "boolean",
+          "default": false,
+          "description": "Pass -Dmaven.javadoc.failOnWarning=true when invoking the Maven javadoc plugin."
+        },
+        "javadocPro.export.confluenceSpaceKey": {
+          "type": "string",
+          "default": "",
+          "description": "Default Confluence space key pre-filled when exporting documentation."
+        },
+        "javadocPro.advanced.respectEditorconfig": {
+          "type": "boolean",
+          "default": true,
+          "description": "Read indentation and line-ending settings from a project .editorconfig file when inserting JavaDoc."
+        },
+        "javadocPro.advanced.customTags": {
+          "type": "array",
+          "default": [],
+          "items": {
+            "type": "object",
+            "properties": {
+              "tag": {
+                "type": "string"
+              },
+              "appliesTo": {
+                "type": "string",
+                "enum": [
+                  "class",
+                  "method",
+                  "field",
+                  "all"
+                ]
+              },
+              "template": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "Project-specific custom JavaDoc tags (e.g. @apiNote, @complexity) to insert automatically with a template value."
+        },
+        "javadocPro.advanced.excludeGlobs": {
+          "type": "array",
+          "default": [
+            "**/target/**",
+            "**/build/**",
+            "**/generated/**",
+            "**/test/**/*Test.java"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Glob patterns excluded from workspace-wide generation, validation and coverage calculations."
+        }
+      }
+    },
+    "jsonValidation": [
+      {
+        "fileMatch": ".javadocpro.json",
+        "url": "./schemas/javadocpro.schema.json"
+      }
+    ],
+    "walkthroughs": [
+      {
+        "id": "javadocPro.gettingStarted",
+        "title": "Getting Started with JavaDoc Pro",
+        "description": "Set up automated, high-quality JavaDoc for your Spring Boot / Maven project.",
+        "steps": [
+          {
+            "id": "scanWorkspace",
+            "title": "Scan Your Workspace",
+            "description": "JavaDoc Pro will detect Maven/Gradle structure and Spring Boot stereotypes automatically.\n[Generate for Workspace](command:javadocPro.generateForWorkspace)",
+            "media": {
+              "markdown": "resources/templates/walkthrough-scan.md"
+            }
+          },
+          {
+            "id": "reviewCoverage",
+            "title": "Review Coverage",
+            "description": "Open the Coverage Explorer in the activity bar to see documentation gaps by package and class.\n[Show Coverage Report](command:javadocPro.showCoverageReport)",
+            "media": {
+              "markdown": "resources/templates/walkthrough-coverage.md"
+            }
+          },
+          {
+            "id": "configureRules",
+            "title": "Configure Lint Rules",
+            "description": "Tune validation severities to match your team's standards.\n[Open Settings Panel](command:javadocPro.openSettingsPanel)",
+            "media": {
+              "markdown": "resources/templates/walkthrough-rules.md"
+            }
+          },
+          {
+            "id": "qualityGate",
+            "title": "Wire Up CI",
+            "description": "Use the headless quality gate command in your pipeline to fail builds under the coverage threshold.\n[Run Quality Gate](command:javadocPro.runQualityGate)",
+            "media": {
+              "markdown": "resources/templates/walkthrough-ci.md"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack --mode development",
+    "watch": "webpack --mode development --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "node ./out/test/runTest.js",
+    "test:unit": "mocha \"test/suite/**/*.unit.test.ts\""
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.6",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "@vscode/test-electron": "^2.3.9",
+    "eslint": "^8.56.0",
+    "glob": "^10.3.10",
+    "mocha": "^10.2.0",
+    "ts-loader": "^9.5.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4"
+  },
+  "dependencies": {
+    "fast-xml-parser": "^4.3.4",
+    "java-ast": "^0.4.0",
+    "ignore": "^5.3.0",
+    "minimatch": "^9.0.3"
+  }
+}
